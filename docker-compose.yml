@@ -1,0 +1,14 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oficina-bot
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      WEBHOOK_PORT: 5000
+      WEBHOOK_SECRET: segredo123
+    restart: always
